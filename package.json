@@ -1,0 +1,79 @@
+{
+  "name": "gitignore-manager",
+  "displayName": "GitIgnore Manager",
+  "description": "快速管理 .gitignore 文件的 VS Code 扩展",
+  "version": "1.0.0",
+  "publisher": "your-publisher",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:gitignore-manager.addToGitignore",
+    "onCommand:gitignore-manager.removeFromGitignore",
+    "onCommand:gitignore-manager.createGitignore",
+    "onCommand:gitignore-manager.addNoteMdToGitignore"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitignore-manager.addToGitignore",
+        "title": "Add to .gitignore"
+      },
+      {
+        "command": "gitignore-manager.removeFromGitignore",
+        "title": "Remove from .gitignore"
+      },
+      {
+        "command": "gitignore-manager.createGitignore",
+        "title": "Create .gitignore"
+      },
+      {
+        "command": "gitignore-manager.addNoteMdToGitignore",
+        "title": "Add note.md to .gitignore"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "gitignore-manager.addToGitignore",
+          "group": "navigation"
+        },
+        {
+          "command": "gitignore-manager.removeFromGitignore",
+          "group": "navigation"
+        },
+        {
+          "command": "gitignore-manager.createGitignore",
+          "group": "navigation"
+        },
+        {
+          "command": "gitignore-manager.addNoteMdToGitignore",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^14.x",
+    "@types/vscode": "^1.60.0",
+    "@typescript-eslint/eslint-plugin": "^4.26.0",
+    "@typescript-eslint/parser": "^4.26.0",
+    "eslint": "^7.27.0",
+    "typescript": "^4.3.2",
+    "@vscode/test-electron": "^1.6.2",
+    "vsce": "^2.15.0"
+  }
+}
